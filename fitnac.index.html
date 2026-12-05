@@ -1,0 +1,2934 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#f8fafc" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="מאמן קליסטניקס" />
+  <meta name="description" content="מאמן דיגיטלי מומחה לאימוני קליסטניקס צבאי, סיבולת שריר, כוח מתפרץ והדגמות וידאו." />
+  <title>מאמן קליסטניקס צבאי | Tactical Calisthenics Coach</title>
+
+  <!-- Inline SVG Favicon for PWA Readiness -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2315803d'/%3E%3Cpath d='M32 14L16 26v6l16-12 16 12v-6L32 14zm0 14L16 40v6l16-12 16 12v-6L32 28z' fill='%23ffffff'/%3E%3C/svg%3E" />
+
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS - CLEAN TACTICAL LIGHT MODE
+       ========================================================================== */
+    :root {
+      --bg-app: #f8fafc;
+      --bg-secondary: #f1f5f9;
+      --bg-card: #ffffff;
+      --border-subtle: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+
+      --accent-olive: #3f6212;
+      --accent-green: #15803d;
+      --accent-green-hover: #166534;
+      --accent-green-soft: #dcfce7;
+      --accent-green-border: #86efac;
+
+      --accent-navy: #1e3a8a;
+      --accent-navy-soft: #dbeafe;
+
+      --accent-amber: #d97706;
+      --accent-amber-soft: #fef3c7;
+
+      --accent-red: #dc2626;
+      --accent-red-soft: #fee2e2;
+
+      --shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.07), 0 2px 4px -2px rgba(15, 23, 42, 0.05);
+      --shadow-lg: 0 10px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.06);
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 20px;
+
+      --nav-height-mobile: 70px;
+      --header-height: 64px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans Hebrew", sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ==========================================================================
+       TOP HEADER & DESKTOP NAVIGATION
+       ========================================================================== */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-subtle);
+      height: var(--header-height);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (min-width: 768px) {
+      .app-header {
+        padding: 0 2rem;
+      }
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent-olive), var(--accent-green));
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sm);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .brand-subtitle {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--accent-olive);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .desktop-nav {
+      display: none;
+      gap: 0.4rem;
+    }
+
+    @media (min-width: 820px) {
+      .desktop-nav {
+        display: flex;
+      }
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 0.95rem;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .nav-btn:hover {
+      background-color: var(--bg-secondary);
+      color: var(--text-primary);
+    }
+
+    .nav-btn.active {
+      background-color: var(--accent-green-soft);
+      color: var(--accent-green);
+      border-color: var(--accent-green-border);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .sound-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.45rem 0.75rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .sound-toggle-btn.muted {
+      color: var(--accent-red);
+      background: var(--accent-red-soft);
+      border-color: #fecaca;
+    }
+
+    /* ==========================================================================
+       MOBILE BOTTOM NAVIGATION
+       ========================================================================== */
+    .mobile-bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 45;
+      height: var(--nav-height-mobile);
+      background-color: #ffffff;
+      border-top: 1px solid var(--border-subtle);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.05);
+      padding-bottom: env(safe-area-inset-bottom, 0);
+    }
+
+    @media (min-width: 820px) {
+      .mobile-bottom-nav {
+        display: none;
+      }
+    }
+
+    .mobile-nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.25rem;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.7rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0.35rem 0.15rem;
+      transition: color 0.15s ease;
+    }
+
+    .mobile-nav-item.active {
+      color: var(--accent-green);
+      font-weight: 700;
+    }
+
+    .mobile-nav-item svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    /* ==========================================================================
+       MAIN CONTAINER & SECTIONS
+       ========================================================================== */
+    .main-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.25rem 1rem calc(var(--nav-height-mobile) + 2rem) 1rem;
+    }
+
+    @media (min-width: 820px) {
+      .main-container {
+        padding: 1.75rem 1.5rem 3rem 1.5rem;
+      }
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.2s ease-out;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header {
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .section-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .section-desc {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin-top: 0.15rem;
+    }
+
+    /* ==========================================================================
+       CARDS, BADGES & BUTTONS
+       ========================================================================== */
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 1.25rem;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-green {
+      background-color: var(--accent-green-soft);
+      color: var(--accent-green);
+      border: 1px solid var(--accent-green-border);
+    }
+
+    .badge-navy {
+      background-color: var(--accent-navy-soft);
+      color: var(--accent-navy);
+    }
+
+    .badge-amber {
+      background-color: var(--accent-amber-soft);
+      color: var(--accent-amber);
+    }
+
+    .badge-gray {
+      background-color: var(--bg-secondary);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.25rem;
+      border-radius: var(--radius-md);
+      font-size: 0.95rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-decoration: none;
+      min-height: 46px;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-olive), var(--accent-green));
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(21, 128, 61, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-green-hover);
+    }
+
+    .btn-navy {
+      background-color: var(--accent-navy);
+      color: #ffffff;
+    }
+
+    .btn-navy:hover {
+      background-color: #172554;
+    }
+
+    .btn-amber {
+      background-color: var(--accent-amber);
+      color: #ffffff;
+    }
+
+    .btn-outline {
+      background-color: #ffffff;
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--bg-secondary);
+    }
+
+    .btn-sm {
+      padding: 0.45rem 0.85rem;
+      font-size: 0.82rem;
+      min-height: 36px;
+      border-radius: var(--radius-sm);
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    /* ==========================================================================
+       DASHBOARD & RANK SYSTEM
+       ========================================================================== */
+    .rank-banner {
+      background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
+      border: 1px solid var(--accent-green-border);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .rank-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .rank-insignia {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .rank-chevrons {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background-color: var(--accent-olive);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.2rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background-color: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-olive), var(--accent-green));
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    @media (min-width: 768px) {
+      .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .stat-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .stat-value {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .stat-sub {
+      font-size: 0.75rem;
+      color: var(--accent-green);
+      font-weight: 600;
+      margin-top: 0.25rem;
+    }
+
+    .daily-wod-card {
+      border-right: 5px solid var(--accent-green);
+    }
+
+    /* ==========================================================================
+       EXERCISE & VIDEO LIBRARY
+       ========================================================================== */
+    .filter-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background-color: #ffffff;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent-green);
+      box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.12);
+    }
+
+    .category-pills {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding-bottom: 0.25rem;
+      scrollbar-width: thin;
+    }
+
+    .pill-btn {
+      padding: 0.5rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background-color: #ffffff;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill-btn.active {
+      background-color: var(--accent-olive);
+      color: #ffffff;
+      border-color: var(--accent-olive);
+    }
+
+    .exercises-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 680px) {
+      .exercises-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .exercises-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .exercise-card {
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.15rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .exercise-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+
+    .ex-eng {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .ex-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .ex-muscles {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin: 0.5rem 0 0.85rem 0;
+    }
+
+    .video-badge-strip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-navy);
+      background: var(--accent-navy-soft);
+      padding: 0.3rem 0.65rem;
+      border-radius: 6px;
+      margin-bottom: 0.85rem;
+    }
+
+    /* ==========================================================================
+       PLAN BUILDER & PRESETS
+       ========================================================================== */
+    .builder-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    @media (min-width: 680px) {
+      .builder-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 0.4rem;
+    }
+
+    .form-select, .form-input {
+      width: 100%;
+      padding: 0.7rem 0.85rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background-color: #ffffff;
+      color: var(--text-primary);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .presets-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 768px) {
+      .presets-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* ==========================================================================
+       ACTIVE WORKOUT PLAYER & TACTICAL TIMER
+       ========================================================================== */
+    .active-workout-container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .timer-card {
+      background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-xl);
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 1.25rem;
+    }
+
+    .timer-card.state-work {
+      border-color: var(--accent-green);
+      background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
+    }
+
+    .timer-card.state-rest {
+      border-color: var(--accent-amber);
+      background: linear-gradient(135deg, #ffffff 0%, #fffbeb 100%);
+    }
+
+    .timer-phase-label {
+      font-size: 0.9rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.35rem;
+    }
+
+    .timer-display {
+      font-size: 3.75rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+      line-height: 1.05;
+      margin: 0.4rem 0;
+    }
+
+    .timer-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.65rem;
+      margin-top: 1rem;
+    }
+
+    .active-ex-box {
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 1.25rem;
+    }
+
+    .active-target-banner {
+      background-color: var(--bg-secondary);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+      margin: 0.85rem 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .target-number {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--accent-olive);
+    }
+
+    /* ==========================================================================
+       VIDEO PLAYER EMBED (16:9 RESPONSIVE)
+       ========================================================================== */
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+      height: 0;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background-color: #0f172a;
+      margin-bottom: 0.85rem;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* ==========================================================================
+       MODAL DIALOG & TOAST NOTIFICATION
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background-color: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background-color: #ffffff;
+      border-radius: var(--radius-xl);
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 1.4rem;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      animation: fadeIn 0.18s ease-out;
+    }
+
+    .modal-close-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .detail-list {
+      margin: 0.4rem 0 0.9rem 0;
+      padding-right: 1.25rem;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .detail-list li {
+      margin-bottom: 0.3rem;
+    }
+
+    .toast-box {
+      position: fixed;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      z-index: 80;
+      background-color: var(--text-primary);
+      color: #ffffff;
+      padding: 0.75rem 1.25rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    .toast-box.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ==========================================================================
+       LOGBOOK & PERSONAL RECORDS
+       ========================================================================== */
+    .pr-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+    }
+
+    @media (min-width: 640px) {
+      .pr-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .pr-item {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .pr-input {
+      width: 95px;
+      padding: 0.45rem 0.6rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      font-weight: 800;
+      font-size: 1rem;
+      text-align: center;
+      background: #ffffff;
+    }
+
+    .log-entry {
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0.85rem 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .log-entry:last-child {
+      border-bottom: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast-box" role="status" aria-live="polite"></div>
+
+  <!-- Top Header -->
+  <header class="app-header">
+    <div class="brand-box">
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L3 9v4l9-7 9 7V9l-9-7z"/>
+          <path d="M12 11L3 18v4l9-7 9 7v-4l-9-7z"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">מאמן קליסטניקס צבאי</div>
+        <div class="brand-subtitle">Tactical Calisthenics Coach</div>
+      </div>
+    </div>
+
+    <!-- Desktop Navigation -->
+    <nav class="desktop-nav" aria-label="ניווט ראשי">
+      <button class="nav-btn active" data-tab="dashboard" onclick="switchTab('dashboard')">לוח בקרה</button>
+      <button class="nav-btn" data-tab="library" onclick="switchTab('library')">ספריית תרגילים ווידאו</button>
+      <button class="nav-btn" data-tab="builder" onclick="switchTab('builder')">מחולל ותוכניות</button>
+      <button class="nav-btn" data-tab="workout" onclick="switchTab('workout')">אימון חי וטיימר</button>
+      <button class="nav-btn" data-tab="logbook" onclick="switchTab('logbook')">יומן ושיאים</button>
+    </nav>
+
+    <div class="header-actions">
+      <button id="soundToggleBtn" class="sound-toggle-btn" onclick="toggleSound()" title="הפעל/השתק צלילי טיימר">
+        <span id="soundIcon">🔊</span>
+        <span id="soundLabel">שמע פעיל</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-container">
+
+    <!-- ========================================================================
+         1. DASHBOARD & READINESS TAB
+         ======================================================================== -->
+    <section id="tab-dashboard" class="tab-panel active">
+      <div class="section-header">
+        <div>
+          <h1 class="section-title">מפקדת כשירות וביצועים</h1>
+          <p class="section-desc">מעקב משמעת, נפח חזרות שבועי והתקדמות בדרגות הלוחם</p>
+        </div>
+        <button class="btn btn-primary" onclick="startDailyWOD()">
+          <span>▶ התחל משימת היום (WOD)</span>
+        </button>
+      </div>
+
+      <!-- Military Rank Progression Banner -->
+      <div class="rank-banner">
+        <div class="rank-top">
+          <div class="rank-insignia">
+            <div class="rank-chevrons" id="rankBadgeIcon">I</div>
+            <div>
+              <div style="font-size:0.78rem; font-weight:700; color:var(--accent-olive);">דרגת כשירות נוכחית</div>
+              <div style="font-size:1.25rem; font-weight:900; color:var(--text-primary);" id="rankTitleDisplay">טירון (Recruit)</div>
+              <div style="font-size:0.82rem; color:var(--text-secondary);" id="rankNextHint">עוד 500 נק״נ (XP) לדרגת לוחם (Operator)</div>
+            </div>
+          </div>
+          <div style="text-align:left;">
+            <span class="badge badge-green" id="xpCounterBadge">0 XP</span>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="rankProgressFill" style="width: 10%;"></div>
+        </div>
+      </div>
+
+      <!-- KPI Stats Grid -->
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">אימונים שהושלמו</div>
+          <div class="stat-value" id="statWorkouts">0</div>
+          <div class="stat-sub">סה״כ ביומן המבצעי</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">סך חזרות מצטבר</div>
+          <div class="stat-value" id="statTotalReps">0</div>
+          <div class="stat-sub">דחיפה, משיכה, רגליים וליבה</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">רצף אימונים (Streak)</div>
+          <div class="stat-value" id="statStreak">0 ימים</div>
+          <div class="stat-sub">עקביות ומשמעת ברזל</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">זמן אימון מצטבר</div>
+          <div class="stat-value" id="statMinutes">0 דק׳</div>
+          <div class="stat-sub">עבודה תחת עומס</div>
+        </div>
+      </div>
+
+      <!-- Daily WOD Card -->
+      <div class="card daily-wod-card">
+        <div class="card-header">
+          <div>
+            <span class="badge badge-green" style="margin-bottom:0.35rem;">משימת היום • Daily WOD</span>
+            <h2 class="card-title" id="wodTitle">טוען משימה יומית...</h2>
+          </div>
+          <span class="badge badge-amber" id="wodDurationBadge">20 דקות</span>
+        </div>
+        <p style="color:var(--text-secondary); font-size:0.92rem; margin-bottom:1rem;" id="wodDescription"></p>
+        <div id="wodExercisesPreview" style="display:flex; flex-wrap:wrap; gap:0.45rem; margin-bottom:1.1rem;"></div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
+          <button class="btn btn-primary" onclick="startDailyWOD()">▶ שגר אימון יומי עכשיו</button>
+          <button class="btn btn-outline" onclick="switchTab('builder')">בנה אימון מותאם אישית</button>
+        </div>
+      </div>
+
+      <!-- Quick Micro-Workouts Strip -->
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">⚡ אימוני בזק (15 דקות) — להתנעת בוקר או סוף יום</h3>
+          <span class="badge badge-navy">ללא תירוצים</span>
+        </div>
+        <p style="font-size:0.88rem; color:var(--text-secondary); margin-bottom:1rem;">
+          אין לך שעה פנויה? בחר פרוטוקול ממוקד של 15 דקות להזרים דם, לחזק את הליבה ולשמור על הרצף.
+        </p>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:0.75rem;">
+          <button class="btn btn-outline" style="justify-content:space-between;" onclick="launchPresetById('blitz-morning')">
+            <span>🌅 השכמה טקטית (15 דק׳)</span>
+            <span class="badge badge-green">התחל</span>
+          </button>
+          <button class="btn btn-outline" style="justify-content:space-between;" onclick="launchPresetById('blitz-evening')">
+            <span>🌙 פירוק מתחים סוף יום (15 דק׳)</span>
+            <span class="badge badge-green">התחל</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         2. EXERCISE & VIDEO LIBRARY TAB
+         ======================================================================== -->
+    <section id="tab-library" class="tab-panel">
+      <div class="section-header">
+        <div>
+          <h1 class="section-title">ספריית תרגילים והדגמות וידאו</h1>
+          <p class="section-desc">26 תרגילי קליסטניקס צבאיים עם סרטון הדגמה מובנה, דגשים ביומכניים ווריאציות</p>
+        </div>
+        <span class="badge badge-navy" id="exerciseCountBadge">26 תרגילים</span>
+      </div>
+
+      <div class="filter-bar">
+        <input type="search" id="exerciseSearchInput" class="search-input" placeholder="🔍 חפש תרגיל בעברית או אנגלית (למשל: מתח, שכיבות סמיכה, Burpees, פלאנק)..." oninput="renderExercises()" />
+
+        <div class="category-pills" id="categoryPills">
+          <button class="pill-btn active" data-cat="all" onclick="setCategoryFilter('all')">הכל (26)</button>
+          <button class="pill-btn" data-cat="push" onclick="setCategoryFilter('push')">דחיפה (Push)</button>
+          <button class="pill-btn" data-cat="pull" onclick="setCategoryFilter('pull')">משיכה (Pull)</button>
+          <button class="pill-btn" data-cat="legs" onclick="setCategoryFilter('legs')">רגליים וכוח מתפרץ</button>
+          <button class="pill-btn" data-cat="core" onclick="setCategoryFilter('core')">ליבה ובטן (Core)</button>
+          <button class="pill-btn" data-cat="cardio" onclick="setCategoryFilter('cardio')">סיבולת וטקטי (Full Body)</button>
+        </div>
+      </div>
+
+      <div id="exercisesGrid" class="exercises-grid"></div>
+    </section>
+
+    <!-- ========================================================================
+         3. TACTICAL PLAN BUILDER & PRESET WORKOUTS TAB
+         ======================================================================== -->
+    <section id="tab-builder" class="tab-panel">
+      <div class="section-header">
+        <div>
+          <h1 class="section-title">מחולל תוכניות ופרוטוקולים צבאיים</h1>
+          <p class="section-desc">התאם אימון לפי זמן פנוי, ציוד ורמה — או בחר תוכנית מבצעית מוכנה</p>
+        </div>
+      </div>
+
+      <!-- Custom Workout Generator -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🛠️ מחולל אימון מותאם אישית</h2>
+          <span class="badge badge-green">התאמה חכמה</span>
+        </div>
+
+        <div class="builder-grid">
+          <div class="form-group">
+            <label for="buildDuration">זמן פנוי לאימון</label>
+            <select id="buildDuration" class="form-select">
+              <option value="15">15 דקות — אימון בזק (מיקרו-אימון בוקר/ערב)</option>
+              <option value="30" selected>30 דקות — אימון סטנדרטי מאוזן</option>
+              <option value="45">45–60 דקות — אימון מלא ועצים</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="buildLevel">רמת קושי</label>
+            <select id="buildLevel" class="form-select">
+              <option value="beginner">מתחיל (בסיס, שליטה וטכניקה)</option>
+              <option value="intermediate" selected>מתקדם (נפח עבודה וסיבולת שריר)</option>
+              <option value="elite">עילית (קומנדו, כוח מתפרץ וכשל)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="buildEquipment">ציוד זמין</label>
+            <select id="buildEquipment" class="form-select">
+              <option value="none" selected>משקל גוף בלבד (ללא ציוד)</option>
+              <option value="bar">מתח ומקבילים (Bar & Dips)</option>
+              <option value="weighted">וסט משקל / תיק גב עמוס (Ruck)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="buildFocus">מיקוד האימון</label>
+            <select id="buildFocus" class="form-select">
+              <option value="full" selected>אימון גוף מלא וסיבולת טקטית (Full Body)</option>
+              <option value="upper">פלג גוף עליון (דחיפה ומשיכה)</option>
+              <option value="core">ליבה ובטן (Core & Anti-Rotation)</option>
+              <option value="legs">רגליים וכוח מתפרץ (Legs & Plyo)</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="btn btn-primary btn-full" onclick="generateCustomWorkout()">
+          ⚡ צור תוכנית אימון והפעל מיידית
+        </button>
+      </div>
+
+      <!-- Preset Military Workouts -->
+      <h2 class="card-title" style="margin: 1.5rem 0 0.85rem 0;">🎖️ פרוטוקולים צבאיים מוכנים להפעלה</h2>
+      <div id="presetsGrid" class="presets-grid"></div>
+    </section>
+
+    <!-- ========================================================================
+         4. ACTIVE WORKOUT & TACTICAL TIMER TAB
+         ======================================================================== -->
+    <section id="tab-workout" class="tab-panel">
+      <div class="active-workout-container">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title" id="activeWorkoutName">אימון פעיל</h1>
+            <p class="section-desc" id="activeWorkoutMeta">בחר תוכנית או השתמש בטיימר הטקטי החופשי</p>
+          </div>
+          <span class="badge badge-navy" id="activeStepBadge">שלב 1 מתוך 1</span>
+        </div>
+
+        <!-- Tactical Timer Card -->
+        <div id="timerCard" class="timer-card">
+          <div class="timer-phase-label" id="timerPhaseLabel" style="color:var(--accent-navy);">טיימר טקטי מוכן</div>
+          <div class="timer-display" id="timerDisplay">00:45</div>
+          <div style="font-size:0.85rem; color:var(--text-secondary);" id="timerSubtext">לחץ על הפעל לספירה לאחור עם התראות שמע</div>
+
+          <div class="timer-controls">
+            <button class="btn btn-primary" id="timerStartPauseBtn" onclick="toggleTimer()">▶ הפעל טיימר</button>
+            <button class="btn btn-outline" onclick="resetTimer(45)">איפוס (0:45)</button>
+            <button class="btn btn-amber btn-sm" onclick="startRestTimer(30)">מנוחה 30 שנ׳</button>
+            <button class="btn btn-amber btn-sm" onclick="startRestTimer(60)">מנוחה 60 שנ׳</button>
+          </div>
+        </div>
+
+        <!-- Current Exercise Execution Card -->
+        <div id="activeExercisePanel" class="active-ex-box">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.75rem; flex-wrap:wrap;">
+            <div>
+              <span class="badge badge-green" id="activeExCategory">דחיפה</span>
+              <h2 style="font-size:1.35rem; font-weight:900; margin-top:0.35rem;" id="activeExTitle">שכיבות סמיכה צבאיות</h2>
+              <div style="font-size:0.85rem; font-weight:700; color:var(--text-muted);" id="activeExEng">Military Push-ups</div>
+            </div>
+            <button class="btn btn-navy btn-sm" onclick="openActiveExerciseVideo()">
+              🎬 צפה בהדגמת וידאו
+            </button>
+          </div>
+
+          <div class="active-target-banner">
+            <div>
+              <div style="font-size:0.78rem; font-weight:700; color:var(--text-muted);">יעד לביצוע נוכחי:</div>
+              <div class="target-number" id="activeExTarget">20 חזרות</div>
+            </div>
+            <div style="text-align:left;">
+              <div style="font-size:0.78rem; font-weight:700; color:var(--text-muted);">מנוחה מומלצת בסיום:</div>
+              <div style="font-weight:800; color:var(--text-primary);" id="activeExRest">45 שניות</div>
+            </div>
+          </div>
+
+          <div style="background:var(--bg-app); padding:0.85rem; border-radius:var(--radius-md); border:1px solid var(--border-subtle); margin-bottom:1rem;">
+            <div style="font-size:0.82rem; font-weight:800; color:var(--accent-olive); margin-bottom:0.25rem;">דגש ביצוע של המאמן:</div>
+            <p style="font-size:0.9rem; color:var(--text-secondary);" id="activeExCue">
+              שמור על גוף ישר כמקשה אחת, מרפקים בזווית 45 מעלות לגוף, ירידה עד נגיעת חזה ברצפה ודחיפה מתפרצת למעלה.
+            </p>
+          </div>
+
+          <!-- Next Exercise Preview -->
+          <div style="font-size:0.82rem; color:var(--text-muted); margin-bottom:1rem; padding:0.5rem 0.75rem; background:var(--bg-secondary); border-radius:8px;">
+            <strong>הבא בתור:</strong> <span id="activeNextExName">מתח צבאי מלא (Pull-ups)</span>
+          </div>
+
+          <div style="display:grid; grid-template-columns: 1fr 2fr; gap:0.65rem;">
+            <button class="btn btn-outline" onclick="prevWorkoutStep()">→ הקודם</button>
+            <button class="btn btn-primary" id="completeStepBtn" onclick="completeWorkoutStep()">✔ השלמתי סט — הבא</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         5. LOGBOOK, PERSONAL RECORDS & DATA BACKUP TAB
+         ======================================================================== -->
+    <section id="tab-logbook" class="tab-panel">
+      <div class="section-header">
+        <div>
+          <h1 class="section-title">יומן מבצעי ושיאי כשירות (PRs)</h1>
+          <p class="section-desc">תיעוד אימונים, מדדי בוחן כושר צבאי וגיבוי נתונים מלא</p>
+        </div>
+      </div>
+
+      <!-- Personal Records Card -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🏆 שיאים אישיים — בוחן כשירות צבאי</h2>
+          <button class="btn btn-primary btn-sm" onclick="savePersonalRecords()">💾 שמור שיאים</button>
+        </div>
+        <p style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:1rem;">
+          עדכן את תוצאות השיא שלך במבחני הכושר המרכזיים כדי לעקוב אחר השיפור לאורך זמן:
+        </p>
+
+        <div class="pr-grid">
+          <div class="pr-item">
+            <div>
+              <div style="font-weight:800; font-size:0.92rem;">שכיבות סמיכה (ב-2 דקות)</div>
+              <div style="font-size:0.78rem; color:var(--text-muted);">יעד עילית: 75+ חזרות</div>
+            </div>
+            <input type="number" id="prPushups" class="pr-input" min="0" max="500" value="0" />
+          </div>
+
+          <div class="pr-item">
+            <div>
+              <div style="font-weight:800; font-size:0.92rem;">מתח מלא (רצוף ללא ירידה)</div>
+              <div style="font-size:0.78rem; color:var(--text-muted);">יעד עילית: 20+ חזרות</div>
+            </div>
+            <input type="number" id="prPullups" class="pr-input" min="0" max="200" value="0" />
+          </div>
+
+          <div class="pr-item">
+            <div>
+              <div style="font-weight:800; font-size:0.92rem;">החזקת פלאנק (שניות)</div>
+              <div style="font-size:0.78rem; color:var(--text-muted);">יעד עילית: 240+ שניות</div>
+            </div>
+            <input type="number" id="prPlank" class="pr-input" min="0" max="3600" value="0" />
+          </div>
+
+          <div class="pr-item">
+            <div>
+              <div style="font-weight:800; font-size:0.92rem;">סקוואטים (ב-2 דקות)</div>
+              <div style="font-size:0.78rem; color:var(--text-muted);">יעד עילית: 90+ חזרות</div>
+            </div>
+            <input type="number" id="prSquats" class="pr-input" min="0" max="500" value="0" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Workout History Log -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">📋 היסטוריית אימונים שהושלמו</h2>
+          <span class="badge badge-gray" id="logCountBadge">0 אימונים</span>
+        </div>
+        <div id="workoutHistoryList">
+          <p style="color:var(--text-muted); font-size:0.9rem; padding:1rem 0; text-align:center;">
+            טרם תועדו אימונים. השלם את האימון הראשון שלך כדי להופיע ביומן המבצעי!
+          </p>
+        </div>
+      </div>
+
+      <!-- JSON Export / Import Backup -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🔐 גיבוי ושחזור נתונים (JSON)</h2>
+        </div>
+        <p style="font-size:0.86rem; color:var(--text-secondary); margin-bottom:1rem;">
+          כל הנתונים נשמרים מקומית בדפדפן שלך. מומלץ לייצא קובץ גיבוי מעת לעת כדי לשמור על ההתקדמות והשיאים במעבר בין מכשירים.
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:0.75rem;">
+          <button class="btn btn-navy btn-sm" onclick="exportBackupJSON()">⬇ ייצא גיבוי מלא (JSON)</button>
+          <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+            ⬆ ייבא קובץ גיבוי
+            <input type="file" id="importJsonInput" accept=".json" style="display:none;" onchange="importBackupJSON(event)" />
+          </label>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-bottom-nav" aria-label="ניווט תחתון למובייל">
+    <button class="mobile-nav-item active" data-tab="dashboard" onclick="switchTab('dashboard')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+      <span>מפקדה</span>
+    </button>
+    <button class="mobile-nav-item" data-tab="library" onclick="switchTab('library')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+      <span>תרגילים ווידאו</span>
+    </button>
+    <button class="mobile-nav-item" data-tab="builder" onclick="switchTab('builder')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+      <span>תוכניות</span>
+    </button>
+    <button class="mobile-nav-item" data-tab="workout" onclick="switchTab('workout')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <span>אימון חי</span>
+    </button>
+    <button class="mobile-nav-item" data-tab="logbook" onclick="switchTab('logbook')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+      <span>יומן ושיאים</span>
+    </button>
+  </nav>
+
+  <!-- Exercise Video & Biomechanics Modal -->
+  <div id="exerciseModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalExTitle" onclick="closeModalOnBackdrop(event)">
+    <div class="modal-dialog">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.75rem; margin-bottom:0.85rem;">
+        <div>
+          <div style="display:flex; gap:0.4rem; flex-wrap:wrap; margin-bottom:0.35rem;">
+            <span class="badge badge-green" id="modalExCat">קטגוריה</span>
+            <span class="badge badge-gray" id="modalExDiff">רמה</span>
+          </div>
+          <h2 id="modalExTitle" style="font-size:1.3rem; font-weight:900; color:var(--text-primary);">שם התרגיל</h2>
+          <div id="modalExEng" style="font-size:0.85rem; font-weight:700; color:var(--text-muted);">English Name</div>
+        </div>
+        <button class="modal-close-btn" onclick="closeExerciseModal()" aria-label="סגור חלון">✕</button>
+      </div>
+
+      <!-- Embedded Responsive YouTube Video Player -->
+      <div class="video-wrapper">
+        <iframe id="modalVideoFrame" src="" title="סרטון הדגמת תרגיל" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+      </div>
+
+      <!-- Direct YouTube Search Fallback Button -->
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem; background:var(--bg-secondary); padding:0.65rem 0.85rem; border-radius:var(--radius-md);">
+        <span style="font-size:0.8rem; color:var(--text-secondary);">הסרטון לא נטען או חסום ברשת?</span>
+        <a id="modalYoutubeFallback" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+          ▶ פתח הדגמה ישירה ב-YouTube
+        </a>
+      </div>
+
+      <div style="margin-bottom:0.85rem;">
+        <div style="font-weight:800; font-size:0.9rem; color:var(--text-primary);">שרירים עיקריים:</div>
+        <div id="modalExMuscles" style="font-size:0.88rem; color:var(--text-secondary);"></div>
+      </div>
+
+      <div>
+        <div style="font-weight:800; font-size:0.9rem; color:var(--accent-green);">✔ דגשים ביומכניים לביצוע מושלם:</div>
+        <ul id="modalExCues" class="detail-list"></ul>
+      </div>
+
+      <div>
+        <div style="font-weight:800; font-size:0.9rem; color:var(--accent-red);">✖ טעויות נפוצות שיש להימנע מהן:</div>
+        <ul id="modalExMistakes" class="detail-list"></ul>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; background:var(--bg-app); padding:0.85rem; border-radius:var(--radius-md); border:1px solid var(--border-subtle);">
+        <div>
+          <div style="font-size:0.78rem; font-weight:800; color:var(--accent-navy);">⬇ הקלה (Regression):</div>
+          <div id="modalExReg" style="font-size:0.84rem; color:var(--text-secondary); margin-top:0.2rem;"></div>
+        </div>
+        <div>
+          <div style="font-size:0.78rem; font-weight:800; color:var(--accent-olive);">⬆ הקשחה (Progression):</div>
+          <div id="modalExProg" style="font-size:0.84rem; color:var(--text-secondary); margin-top:0.2rem;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       APPLICATION LOGIC & COMPLETE PRE-POPULATED DATA
+       ========================================================================== -->
+  <script>
+    /* ========================================================================
+       1. COMPLETE EXERCISE DATABASE (26 MILITARY CALISTHENICS EXERCISES)
+          Every exercise includes a YouTube demonstration video ID + fallback query
+       ======================================================================== */
+    const EXERCISES_DB = [
+      // --- PUSH (דחיפה) ---
+      {
+        id: 'push-standard',
+        name: 'שכיבות סמיכה צבאיות תקניות',
+        eng: 'Standard Military Push-ups',
+        category: 'push',
+        catLabel: 'דחיפה (Push)',
+        difficulty: 'beginner',
+        diffLabel: 'מתחיל',
+        equipment: 'none',
+        muscles: 'חזה (Pectorals), כתף קדמית, תלת-ראשי (Triceps), שרירי ליבה',
+        videoId: 'IODxDxX7oi4',
+        ytQuery: 'proper form military push up tutorial',
+        cues: [
+          'כפות ידיים מעט רחבות מרוחב הכתפיים, אצבעות פונות קדימה.',
+          'שמור על קו ישר מהעורף ועד העקבים — ישבן ובטן מכווצים.',
+          'מרפקים נעים בזווית של כ-45 מעלות ביחס לגוף (לא פתוחים ל-90 מעלות).',
+          'ירידה מבוקרת עד שהחזה כמעט נוגע בקרקע ודחיפה חזקה לנעילת מרפקים.'
+        ],
+        mistakes: [
+          'שקיעת האגן כלפי מטה והקשתת הגב התחתון.',
+          'חצאי חזרות ללא ירידה מלאה או ללא יישור מרפקים למעלה.'
+        ],
+        regression: 'שכיבות סמיכה בשיפוע חיובי (ידיים על ספסל או מדרגה).',
+        progression: 'שכיבות סמיכה עם עצירה של 2 שניות בתחתית או עם וסט משקל.'
+      },
+      {
+        id: 'push-diamond',
+        name: 'שכיבות סמיכה יהלום',
+        eng: 'Diamond Push-ups',
+        category: 'push',
+        catLabel: 'דחיפה (Push)',
+        difficulty: 'intermediate',
+        diffLabel: 'מתקדם',
+        equipment: 'none',
+        muscles: 'תלת-ראשי (Triceps), חזה פנימי, כתף קדמית',
+        videoId: 'J0DnG1_S92I',
+        ytQuery: 'diamond push ups proper form tutorial',
+        cues: [
+          'הצמד את האגודלים והאצבעות המורות מתחת למרכז החזה ליצירת צורת יהלום.',
+          'הצמד מרפקים לצלעות במהלך הירידה.',
+          'שמור על ליבה נעולה למניעת פיתול האגן.'
+        ],
+        mistakes: [
+          'הנחת הידיים גבוה מדי מול הפנים במקום מתחת לחזה.',
+          'הרמת הישבן באוויר בזמן העלייה.'
+        ],
+        regression: 'שכיבות סמיכה באחיזה צרה ברוחב כתפיים.',
+        progression: 'שכיבות סמיכה יהלום עם רגליים מוגבהות (Decline Diamond).'
+      },
+      {
+        id: 'push-pike',
+        name: 'שכיבות סמיכה פייק (לכתפיים)',
+        eng: 'Pike Push-ups',
+        category: 'push',
+        catLabel: 'דחיפה (Push)',
+        difficulty: 'intermediate',
+        diffLabel: 'מתקדם',
+        equipment: 'none',
+        muscles: 'כתפיים (Deltoids), טרפז עליון, תלת-ראשי',
+        videoId: 'sposDXWEB0A',
+        ytQuery: 'pike push up proper form shoulder workout',
+        cues: [
+          'הרם את האגן גבוה ליצירת צורת V הפוכה.',
+          'הורד את קודקוד הראש קדימה מעבר לקו הידיים (יצירת משולש).',
+          'דחוף את הקרקע בחוזקה וחזור לעמדת המוצא.'
+        ],
+        mistakes: [
+          'הורדת הראש ישר בין הידיים במקום קדימה.',
+          'כיפוף מוגזם של הברכיים.'
+        ],
+        regression: 'פייק עם ברכיים מעט כפופות וטווח תנועה חלקי.',
+        progression: 'פייק עם רגליים על ספסל מוגבה (Elevated Pike Push-up).'
+      },
+      {
+        id: 'push-clap',
+        name: 'שכיבות סמיכה מתפרצות (מחיאת כף)',
+        eng: 'Explosive Clap Push-ups',
+        category: 'push',
+        catLabel: 'דחיפה (Push)',
+        difficulty: 'elite',
+        diffLabel: 'עילית',
+        equipment: 'none',
+        muscles: 'חזה, תלת-ראשי, כתפיים — פיתוח כוח מתפרץ (Power)',
+        videoId: 'EYwWCgM198U',
+        ytQuery: 'explosive clap push ups form',
+        cues: [
+          'רד בצורה מבוקרת ואגור אנרגיה אלסטית.',
+          'דחוף את הקרקע בעוצמה מרבית לניתוק פלג הגוף העליון.',
+          'בצע מחיאת כף מהירה ונחת חזרה עם מרפקים רכים לבלימת זעזועים.'
+        ],
+        mistakes: [
+          'נחיתה עם מרפקים נעולים ונוקשים.',
+          'שבירת קו הגוף באמצע התנועה.'
+        ],
+        regression: 'שכיבות סמיכה מתפרצות ללא מחיאת כף (ניתוק כפות ידיים קל).',
+        progression: 'שכיבות סמיכה סופרמן (ניתוק ידיים ורגליים יחד).'
+      },
+      {
+        id: 'push-dips',
+        name: 'מקבילים צבאי (Dips)',
+        eng: 'Parallel Bar Dips',
+        category: 'push',
+        catLabel: 'דחיפה (Push)',
+        difficulty: 'intermediate',
+        diffLabel: 'מתקדם',
+        equipment: 'bar',
+        muscles: 'חזה תחתון, תלת-ראשי, כתף קדמית',
+        videoId: '2z8JmcrW-As',
+        ytQuery: 'parallel bar dips proper form',
+        cues: [
+          'אחוז במוטות המקבילים, הורד כתפיים מטה הרחק מהאוזניים.',
+          'הטה את הגו מעט קדימה ורד עד שהכתפיים מתחת לקו המרפקים (90 מעלות).',
+          'דחוף למעלה עד נעילת מרפקים מלאה.'
+        ],
+        mistakes: [
+          'שקיעת כתפיים קדימה וקריסת בית החזה.',
+          'טווח תנועה קצר מדי.'
+        ],
+        regression: 'מקבילים על ספסל (Bench Dips) או ירידות איטיות (Negatives).',
+        progression: 'מקבילים עם וסט משקל / משקולת בין הרגליים.'
+      },
+      {
+        id: 'push-archer',
+        name: 'שכיבות סמיכה קשת (Archer)',
+        eng: 'Archer Push-ups',
+        category: 'push',
+        catLabel: 'דחיפה (Push)',
+        difficulty: 'elite',
+        diffLabel: 'עילית',
+        equipment: 'none',
+        muscles: 'חזה חד-צדדי, כתפיים, תלת-ראשי, ייצוב ליבה',
+        videoId: 'ji5_MF83_50',
+        ytQuery: 'archer push ups tutorial form',
+        cues: [
+          'הנח ידיים בפיסוק רחב מאוד, אצבעות פונות החוצה.',
+          'רד לכיוון יד אחת בעוד היד השנייה נשארת ישרה הצידה לתמיכה.',
+          'החלף צדדים בכל חזרה תוך שמירה על אגן מקביל לקרקע.'
+        ],
+        mistakes: [
+          'כיפוף היד התומכת.',
+          'סיבוב האגן הצידה.'
+        ],
+        regression: 'שכיבות סמיכה רחבות (Wide Push-ups).',
+        progression: 'שכיבות סמיכה על יד אחת (One-Arm Push-up).'
+      },
+
+      // --- PULL (משיכה) ---
+      {
+        id: 'pull-pullups',
+        name: 'מתח צבאי מלא (אחיזה עילית)',
+        eng: 'Strict Military Pull-ups',
+        category: 'pull',
+        catLabel: 'משיכה (Pull)',
+        difficulty: 'intermediate',
+        diffLabel: 'מתקדם',
+        equipment: 'bar',
+        muscles: 'רחב גבי (Lats), דו-ראשי, טרפז אמצעי ותחתון, אמות',
+        videoId: 'eGo4IYlbE5g',
+        ytQuery: 'strict pull up proper form tutorial',
+        cues: [
+          'אחוז במוט ברוחב מעט רחב מכתפיים (אחיזת Pronated - גב כף היד אליך).',
+          'התחל בתלייה מלאה (Dead Hang), הפעל שכמות מטה ואחורה.',
+          'משוך את החזה אל המוט עד שהסנטר עובר בבירור מעל המוט ללא תנופת רגליים.',
+          'רד בשליטה מלאה עד יישור מוחלט של המרפקים.'
+        ],
+        mistakes: [
+          'בעיטות רגליים ותנופת גוף (Kipping).',
+          'אי-יישור מלא של הידיים בתחתית החזרה.'
+        ],
+        regression: 'מתח שלילי (קפיצה למעלה וירידה איטית של 5 שניות) או מתח אוסטרלי.',
+        progression: 'מתח חזה למוט (Chest-to-Bar) או מתח עם וסט משקל.'
+      },
+      {
+        id: 'pull-chinups',
+        name: 'מתח באחיזה תחתית (Chin-ups)',
+        eng: 'Underhand Chin-ups',
+        category: 'pull',
+        catLabel: 'משיכה (Pull)',
+        difficulty: 'beginner',
+        diffLabel: 'מתחיל',
+        equipment: 'bar',
+        muscles: 'דו-ראשי (Biceps), רחב גבי, מקרבי שכמות',
+        videoId: 'brhRXlOhsAM',
+        ytQuery: 'chin ups proper form tutorial',
+        cues: [
+          'אחוז במוט ברוחב כתפיים כשכפות הידיים פונות אליך.',
+          'שמור על מרפקים צמודים קדימה ומשוך את הסנטר מעל המוט.',
+          'הקפד על ירידה מבוקרת עד נעילת מרפקים.'
+        ],
+        mistakes: [
+          'עיגול הכתפיים קדימה בחלק העליון של התנועה.',
+          'הצלבת רגליים והקשתת גב מוגזמת.'
+        ],
+        regression: 'החזקה איזומטרית מעל המוט (Flexed Arm Hang).',
+        progression: 'מתח באחיזה תחתית עם עצירה של 3 שניות באמצע.'
+      },
+      {
+        id: 'pull-australian',
+        name: 'מתח אוסטרלי (חתירה אופקית)',
+        eng: 'Australian Pull-ups / Inverted Rows',
+        category: 'pull',
+        catLabel: 'משיכה (Pull)',
+        difficulty: 'beginner',
+        diffLabel: 'מתחיל',
+        equipment: 'bar',
+        muscles: 'גב עליון, מקרבי שכמות, כתף אחורית, דו-ראשי',
+        videoId: 'hXTc1mDnZCw',
+        ytQuery: 'inverted row australian pull up form',
+        cues: [
+          'היכנס מתחת למוט נמוך, גוף ישר ומתוח על העקבים.',
+          'משוך את החזה אל המוט תוך הצמדת השכמות זו לזו.',
+          'שמור על הבטן והישבן מכווצים לכל אורך התנועה.'
+        ],
+        mistakes: [
+          'הובלת התנועה עם הראש/הצוואר במקום עם החזה.',
+          'נפילת האגן מטה.'
+        ],
+        regression: 'כיפוף הברכיים (כפות רגליים שטוחות על הקרקע) להפחתת העומס.',
+        progression: 'הגבהת הרגליים על ספסל לגובה המוט.'
+      },
+      {
+        id: 'pull-commando',
+        name: 'מתח קומנדו (אחיזה צידית)',
+        eng: 'Commando Pull-ups',
+        category: 'pull',
+        catLabel: 'משיכה (Pull)',
+        difficulty: 'elite',
+        diffLabel: 'עילית',
+        equipment: 'bar',
+        muscles: 'רחב גבי, ברכיאליס, אמות, שרירי ליבה אלכסוניים',
+        videoId: 'W8_u_H-G7yA',
+        ytQuery: 'commando pull ups tutorial',
+        cues: [
+          'עמוד מתחת למוט במקביל אליו ואחוז בו יד אחרי יד (אחיזת בייסבול).',
+          'משוך את עצמך למעלה והעבר את הראש מצד ימין של המוט.',
+          'רד לתלייה מלאה ובחזרה הבאה העבר את הראש מצד שמאל.'
+        ],
+        mistakes: [
+          'משיכה רק לצד אחד מבלי להחליף צדדים.',
+          'טלטול הגוף מצד לצד.'
+        ],
+        regression: 'החזקות סטטיות באחיזת קומנדו.',
+        progression: 'מתח קומנדו עם נגיעת כתף במוט בכל חזרה.'
+      },
+      {
+        id: 'pull-superman',
+        name: 'פשיטת גב סופרמן (משיכה ללא ציוד)',
+        eng: 'Prone Superman Pulls',
+        category: 'pull',
+        catLabel: 'משיכה (Pull)',
+        difficulty: 'beginner',
+        diffLabel: 'מתחיל',
+        equipment: 'none',
+        muscles: 'זוקפי גב, טרפז, כתף אחורית, ישבן',
+        videoId: 'z6PJMT2y8GQ',
+        ytQuery: 'superman back extension exercise form',
+        cues: [
+          'שכב על הבטן, ידיים מושטות ישר קדימה ורגליים ישרות.',
+          'נתק בו-זמנית את החזה והירכיים מהקרקע ומשוך מרפקים אחורה לכיוון הצלעות (תנועת W).',
+          'החזק כיווץ בשכמות למשך שנייה וחזור בעדינות.'
+        ],
+        mistakes: [
+          'הרמת הראש והסתכלות למעלה (עומס על הצוואר) במקום מבט לרצפה.',
+          'ביצוע מהיר מדי ללא כיווץ שרירי הגב.'
+        ],
+        regression: 'הרמת פלג גוף עליון בלבד ללא ניתוק רגליים.',
+        progression: 'החזקת תנוחת סופרמן למשך 30–45 שניות רצופות.'
+      },
+
+      // --- LEGS & PLYO (רגליים וכוח מתפרץ) ---
+      {
+        id: 'legs-squat',
+        name: 'סקוואט צבאי (משקל גוף)',
+        eng: 'Military Air Squats',
+        category: 'legs',
+        catLabel: 'רגליים וכוח מתפרץ',
+        difficulty: 'beginner',
+        diffLabel: 'מתחיל',
+        equipment: 'none',
+        muscles: 'ארבע-ראשי (Quads), ישבן (Glutes), מיתרי הברך (Hamstrings)',
+        videoId: 'aclHkVaku9U',
+        ytQuery: 'air squat proper form tutorial',
+        cues: [
+          'כפות רגליים ברוחב כתפיים, בהונות פונות מעט החוצה.',
+          'דחוף את האגן אחורה ומטה תוך שמירה על חזה מורם וגב ניטרלי.',
+          'רד עד שקו הירך שובר מקביל לרצפה, ודחוף דרך מרכז כף הרגל למעלה.'
+        ],
+        mistakes: [
+          'קריסת הברכיים פנימה (Valgus).',
+          'הרמת העקבים מהקרקע.'
+        ],
+        regression: 'סקוואט לישיבה על ספסל/כיסא (Box Squat).',
+        progression: 'סקוואט עם וסט משקל / תיק גב או סקוואט עם עצירה של 3 שניות בתחתית.'
+      },
+      {
+        id: 'legs-lunges',
+        name: 'מכרעים מתחלפים (לאנג׳ים)',
+        eng: 'Alternating Forward & Reverse Lunges',
+        category: 'legs',
+        catLabel: 'רגליים וכוח מתפרץ',
+        difficulty: 'beginner',
+        diffLabel: 'מתחיל',
+        equipment: 'none',
+        muscles: 'ארבע-ראשי, ישבן, שרירי ייצוב אגן',
+        videoId: 'QOVaHwm-Q6U',
+        ytQuery: 'proper lunge form tutorial',
+        cues: [
+          'בצע צעד גדול אחורה או קדימה ושמור על גו זקוף.',
+          'הורד את הברך האחורית עד מרחק סנטימטרים ספורים מהקרקע (זווית 90 מעלות בשתי הברכיים).',
+          'דחוף דרך העקב הקדמי וחזור לעמידת מוצא.'
+        ],
+        mistakes: [
+          'הטחת הברך האחורית ברצפה.',
+          'הליכה על "חבל דק" שגורמת לאיבוד שיווי משקל.'
+        ],
+        regression: 'מכרע סטטי (Split Squat) ללא החלפת רגליים.',
+        progression: 'מכרעים בקפיצה (Jumping Lunges).'
+      },
+      {
+        id: 'legs-jumpsquat',
+        name: 'סקוואט קפיצה מתפרץ',
+        eng: 'Explosive Jump Squats',
+        category: 'legs',
+        catLabel: 'רגליים וכוח מתפרץ',
+        difficulty: 'intermediate',
+        diffLabel: 'מתקדם',
+        equipment: 'none',
+        muscles: 'ארבע-ראשי, ישבן, תאומים — כוח מתפרץ',
+        videoId: 'A-cFYWvaHr0',
+        ytQuery: 'jump squats proper form',
+        cues: [
+          'רד לסקוואט מלא, שלח ידיים אחורה לתנופה.',
+          'זנק למעלה בעוצמה מרבית ויישר גוף באוויר.',
+          'נחת ברכות על כריות כף הרגל ורד מיד לחזרה הבאה.'
+        ],
+        mistakes: [
+          'נחיתה כבדה על העקבים עם ברכיים נעולות.',
+          'עצירה ממושכת בין קפיצה לקפיצה.'
+        ],
+        regression: 'סקוואט מהיר עם עלייה על קצות האצבעות (ללא ניתוק).',
+        progression: 'קפיצות ברכיים לחזה (Tuck Jumps).'
+      },
+      {
+        id: 'legs-bulgarian',
+        name: 'סקוואט בולגרי (רגל אחורית מוגבהת)',
+        eng: 'Bulgarian Split Squats',
+        category: 'legs',
+        catLabel: 'רגליים וכוח מתפרץ',
+        difficulty: 'intermediate',
+        diffLabel: 'מתקדם',
+        equipment: 'none',
+        muscles: 'ארבע-ראשי חד-צדדי, ישבן, שרירי ליבה',
+        videoId: '2C-uNgKwPLE',
+        ytQuery: 'bulgarian split squat bodyweight form',
+        cues: [
+          'הנח את גב כף הרגל האחורית על ספסל או מדרגה בגובה ברך.',
+          'הטה את הגו מעט קדימה ורד אנכית מטה עד שהירך הקדמית מקבילה לרצפה.',
+          'דחוף חזק דרך הרגל הקדמית.'
+        ],
+        mistakes: [
+          'עמידה קרובה מדי לספסל שמייצרת לחץ על הברך.',
+          'דחיפה חזקה מדי עם הרגל האחורית.'
+        ],
+        regression: 'מכרע סטטי על הקרקע.',
+        progression: 'סקוואט בולגרי עם תיק גב עמוס (Ruck) או קפיצה בקצה העלייה.'
+      },
+      {
+        id: 'legs-cossack',
+        name: 'סקוואט קוזאקי (כוח ותנועתיות)',
+        eng: 'Cossack Squats',
+        category: 'legs',
+        catLabel: 'רגליים וכוח מתפרץ',
+        difficulty: 'elite',
+        diffLabel: 'עילית',
+        equipment: 'none',
+        muscles: 'מקרבי ירך, ארבע-ראשי, ישבן, גמישות קרסול וירך',
+        videoId: 'tpczTeSkHz0',
+        ytQuery: 'cossack squat tutorial mobility strength',
+        cues: [
+          'עמוד בפיסוק רחב מאוד.',
+          'העבר משקל לצד אחד ורד לסקוואט עמוק על רגל אחת, בעוד הרגל השנייה ישרה והבהונות שלה פונות לתקרה.',
+          'שמור על עקב הרגל העובדת צמוד לרצפה.'
+        ],
+        mistakes: [
+          'הרמת העקב של הרגל המכופפת.',
+          'קריסת הגב לפנים.'
+        ],
+        regression: 'מכרע צידי (Side Lunge) בטווח תנועה חלקי.',
+        progression: 'מעבר נמוך מצד לצד ללא עלייה למעלה.'
+      },
+      {
+        id: 'legs-calves',
+        name: 'הרמות עקבים חד-צדדיות (לתאומים וקרסול)',
+        eng: 'Single-Leg Calf Raises',
+        category: 'legs',
+        catLabel: 'רגליים וכוח מתפרץ',
+        difficulty: 'beginner',
+        diffLabel: 'מתחיל',
+        equipment: 'none',
+        muscles: 'תאומים (Gastrocnemius), סוליה (Soleus), ייצוב קרסול למסעות',
+        videoId: 'YMmgqO8Jo-k',
+        ytQuery: 'single leg calf raise form',
+        cues: [
+          'עמוד על רגל אחת (מומלץ על קצה מדרגה למתיחה מלאה).',
+          'עלה הכי גבוה שאפשר על כרית כף הרגל, החזק שנייה ורד לאט.'
+        ],
+        mistakes: [
+          'קפיצות מהירות ללא שליטה.',
+          'גלגול כף הרגל החוצה.'
+        ],
+        regression: 'הרמות עקבים על שתי רגליים יחד.',
+        progression: 'ביצוע עם וסט משקל / תיק גב.'
+      },
+
+      // --- CORE (ליבה ובטן) ---
+      {
+        id: 'core-plank',
+        name: 'פלאנק טקטי (בטן סטטית)',
+        eng: 'Tactical Forearm Plank',
+        category: 'core',
+        catLabel: 'ליבה ובטן (Core)',
+        difficulty: 'beginner',
+        diffLabel: 'מתחיל',
+        equipment: 'none',
+        muscles: 'רחב בטני (Transverse Abdominis), ישר בטני, כתפיים, ישבן',
+        videoId: 'pSHjTRCQxIw',
+        ytQuery: 'proper plank form abs workout',
+        cues: [
+          'מרפקים בדיוק מתחת לכתפיים, אמות מקבילות.',
+          'סובב את האגן לאחור (Posterior Pelvic Tilt), כווץ ישבן ובטן בכל הכוח.',
+          'נשום נשימות שטוחות ורציפות מבלי לשחרר את המתח.'
+        ],
+        mistakes: [
+          'הרמת הישבן גבוה או שקיעת הגב התחתון.',
+          'שילוב ידיים והצמדת מרפקים פנימה.'
+        ],
+        regression: 'פלאנק על הברכיים או על ידיים ישרות.',
+        progression: 'פלאנק RKC (כיווץ מקסימלי ל-20 שניות) או פלאנק עם הרמת יד/רגל נגדית.'
+      },
+      {
+        id: 'core-hollow',
+        name: 'החזקת גוף קעור (Hollow Body Hold)',
+        eng: 'Hollow Body Hold',
+        category: 'core',
+        catLabel: 'ליבה ובטן (Core)',
+        difficulty: 'intermediate',
+        diffLabel: 'מתקדם',
+        equipment: 'none',
+        muscles: 'כל דופן הבטן הקדמית, כופפי ירך — תרגיל היסוד של הקליסטניקס',
+        videoId: 'LlDNef_Ztsc',
+        ytQuery: 'hollow body hold tutorial gymnastics',
+        cues: [
+          'שכב על הגב והצמד את הגב התחתון בחוזקה לרצפה (אפס רווח!).',
+          'נתק שכמות מהרצפה, ישר רגליים קדימה והחזק אותן בגובה 15–20 ס״מ.',
+          'הושט ידיים ישרות מעבר לראש לשמירה על צורת בננה.'
+        ],
+        mistakes: [
+          'התנתקות הגב התחתון מהרצפה.',
+          'כיפוף הברכיים.'
+        ],
+        regression: 'החזקת Hollow עם ברכיים כפופות לחזה וידיים לצדי הגוף.',
+        progression: 'נדנודי גוף קעור (Hollow Body Rocks).'
+      },
+      {
+        id: 'core-legraises',
+        name: 'הרמות רגליים בתלייה על מתח',
+        eng: 'Hanging Leg Raises',
+        category: 'core',
+        catLabel: 'ליבה ובטן (Core)',
+        difficulty: 'elite',
+        diffLabel: 'עילית',
+        equipment: 'bar',
+        muscles: 'ישר בטני תחתון, אלכסונים, כופפי ירך, אחיזה (Grip)',
+        videoId: 'hdng3Nm1x_E',
+        ytQuery: 'hanging leg raises strict form',
+        cues: [
+          'היתלה על המוט באחיזה יציבה וכתפיים פעילות.',
+          'הרם רגליים ישרות עד לגובה המוט (Toes-to-Bar) תוך גלגול האגן למעלה.',
+          'רד לאט ובשליטה ללא נדנוד הגוף.'
+        ],
+        mistakes: [
+          'שימוש בתנופה ונדנוד חזק על המוט.',
+          'הרמת הרגליים רק ל-90 מעלות מבלי לגלגל את האגן.'
+        ],
+        regression: 'הרמות ברכיים לחזה בתלייה (Hanging Knee Raises).',
+        progression: 'מגבים בתלייה (Windshield Wipers).'
+      },
+      {
+        id: 'core-vups',
+        name: 'אולרים (V-Ups)',
+        eng: 'Explosive V-Ups',
+        category: 'core',
+        catLabel: 'ליבה ובטן (Core)',
+        difficulty: 'intermediate',
+        diffLabel: 'מתקדם',
+        equipment: 'none',
+        muscles: 'ישר בטני עליון ותחתון, כופפי ירך',
+        videoId: '7UVgs18Y1P4',
+        ytQuery: 'v ups ab exercise proper form',
+        cues: [
+          'שכב על הגב עם ידיים ורגליים ישרות.',
+          'קפל את הגוף בצורה מתפרצת ליצירת צורת V וגע עם כפות הידיים בקצות האצבעות.',
+          'חזור בשליטה לעמדת המוצא.'
+        ],
+        mistakes: [
+          'כיפוף הברכיים בזמן העלייה.',
+          'הטחת הגב והעקבים ברצפה בירידה.'
+        ],
+        regression: 'אולר רגל אחת בכל פעם (Alternating V-Ups).',
+        progression: 'אולרים ללא נגיעת הרגליים והכתפיים ברצפה בין חזרות.'
+      },
+      {
+        id: 'core-russiantwist',
+        name: 'רוטציות רוסיות (אלכסונים)',
+        eng: 'Russian Twists',
+        category: 'core',
+        catLabel: 'ליבה ובטן (Core)',
+        difficulty: 'beginner',
+        diffLabel: 'מתחיל',
+        equipment: 'none',
+        muscles: 'שרירי בטן אלכסוניים (Obliques), ליבה עמוקה',
+        videoId: 'wkD8rjkodUI',
+        ytQuery: 'russian twist proper form',
+        cues: [
+          'שב עם גב ישר מוטה לאחור ב-45 מעלות, עקבים באוויר או על הקרקע.',
+          'סובב את בית החזה מצד לצד וגע עם הידיים ברצפה בכל צד.',
+          'המבט עוקב אחר תנועת הידיים.'
+        ],
+        mistakes: [
+          'הזזת הידיים בלבד מבלי לסובב את בית החזה.',
+          'עיגול הגב התחתון.'
+        ],
+        regression: 'ביצוע עם עקבים מונחים על הקרקע.',
+        progression: 'ביצוע עם החזקת תיק גב / משקולת בידיים.'
+      },
+
+      // --- CARDIO / FULL BODY TACTICAL (סיבולת וטקטי) ---
+      {
+        id: 'cardio-burpees',
+        name: 'ברפיז צבאי מלא (חזה לרצפה)',
+        eng: 'Full Chest-to-Deck Burpees',
+        category: 'cardio',
+        catLabel: 'סיבולת וטקטי (Full Body)',
+        difficulty: 'intermediate',
+        diffLabel: 'מתקדם',
+        equipment: 'none',
+        muscles: 'כל הגוף — סיבולת לב-ריאה, כוח מתפרץ, עמידות מנטלית',
+        videoId: 'TU8QYVW0gDU',
+        ytQuery: 'burpees proper form chest to floor',
+        cues: [
+          'רד לסקוואט, הנח ידיים על הקרקע וקפוץ לאחור למצב שכיבת סמיכה.',
+          'הורד את החזה והירכיים עד מגע מלא בקרקע.',
+          'דחוף למעלה, קפוץ עם הרגליים קדימה לידיים וזנק עם מחיאת כף מעל הראש.'
+        ],
+        mistakes: [
+          'אי-נגיעת החזה ברצפה.',
+          'אי-יישור מלא של הירך והגוף בזמן הקפיצה למעלה.'
+        ],
+        regression: 'ברפי ללא שכיבת סמיכה וללא קפיצה (Step-back Burpee).',
+        progression: 'ברפי עם קפיצה מעל מכשול או ברפי + עליית מתח (Burpee Pull-up).'
+      },
+      {
+        id: 'cardio-climbers',
+        name: 'מטפסי הרים מהירים',
+        eng: 'Mountain Climbers',
+        category: 'cardio',
+        catLabel: 'סיבולת וטקטי (Full Body)',
+        difficulty: 'beginner',
+        diffLabel: 'מתחיל',
+        equipment: 'none',
+        muscles: 'ליבה, כתפיים, כופפי ירך, דופק אירובי',
+        videoId: 'nmwgirgXLYM',
+        ytQuery: 'mountain climbers proper form',
+        cues: [
+          'התחל במצב פלאנק גבוה (ידיים ישרות מתחת לכתפיים).',
+          'הבא ברך אחת לכיוון החזה והחלף רגליים בקצב מהיר ואחיד.',
+          'שמור על האגן נמוך ויציב לאורך כל הסט.'
+        ],
+        mistakes: [
+          'הקפצת הישבן גבוה למעלה.',
+          'בריחת הכתפיים אחורה מקו הידיים.'
+        ],
+        regression: 'מטפסי הרים בקצב איטי ומבוקר.',
+        progression: 'מטפסי הרים אלכסוניים (ברך למרפק נגדי).'
+      },
+      {
+        id: 'cardio-bearcrawl',
+        name: 'הליכת דוב טקטית',
+        eng: 'Tactical Bear Crawls',
+        category: 'cardio',
+        catLabel: 'סיבולת וטקטי (Full Body)',
+        difficulty: 'intermediate',
+        diffLabel: 'מתקדם',
+        equipment: 'none',
+        muscles: 'כתפיים, ליבה, ארבע-ראשי, קואורדינציה והתמצאות במרחב',
+        videoId: '4d52Y9W2M0g',
+        ytQuery: 'bear crawl exercise proper form',
+        cues: [
+          'עמוד על שש כשהברכיים מרחפות בגובה 3 ס״מ מעל הקרקע בלבד.',
+          'התקדם קדימה בהצלבה (יד ימין + רגל שמאל, יד שמאל + רגל ימין).',
+          'שמור על גב שטוח לחלוטין (כאילו מונחת עליו כוס מים).'
+        ],
+        mistakes: [
+          'הרמת הברכיים גבוה מדי ויישור הרגליים.',
+          'נדנוד האגן מצד לצד.'
+        ],
+        regression: 'החזקת עמידת דוב סטטית (Bear Plank) למשך 30 שניות.',
+        progression: 'הליכת דוב אחורה והצידה במעגלים.'
+      },
+      {
+        id: 'cardio-starjumps',
+        name: 'קפיצות כוכב מתפרצות',
+        eng: 'Explosive Star Jumps',
+        category: 'cardio',
+        catLabel: 'סיבולת וטקטי (Full Body)',
+        difficulty: 'intermediate',
+        diffLabel: 'מתקדם',
+        equipment: 'none',
+        muscles: 'רגליים, כתפיים, סיבולת אנאירובית',
+        videoId: 'hPFtd4K15d4',
+        ytQuery: 'star jumps exercise tutorial',
+        cues: [
+          'התחל בחצי סקוואט כשידיים צמודות לגוף.',
+          'זנק לגובה ופרוס ידיים ורגליים לצורת X באוויר.',
+          'סגור חזרה ונחת ברכות לעמדת הסקוואט.'
+        ],
+        mistakes: [
+          'נחיתה ברגליים ישרות.',
+          'קפיצות נמוכות ללא פריסה מלאה.'
+        ],
+        regression: 'קפיצות Jumping Jacks קלאסיות.',
+        progression: 'ביצוע רצוף של 45 שניות בקצב מקסימלי.'
+      },
+      {
+        id: 'cardio-rucksquat',
+        name: 'סקוואט עם תיק גב / וסט משקל',
+        eng: 'Weighted Ruck Squats',
+        category: 'cardio',
+        catLabel: 'סיבולת וטקטי (Full Body)',
+        difficulty: 'elite',
+        diffLabel: 'עילית',
+        equipment: 'weighted',
+        muscles: 'רגליים, גב תחתון וליבה תחת עומס מבצעי',
+        videoId: 'aclHkVaku9U',
+        ytQuery: 'weighted backpack squats workout',
+        cues: [
+          'הדק היטב את רצועות התיק או הווסט לגוף למניעת תזוזה.',
+          'רד לסקוואט מלא תוך שמירה על חזה מורם ונשימה מבוקרת.',
+          'עלה בעוצמה ושמור על יציבות עמוד השדרה.'
+        ],
+        mistakes: [
+          'קריסת הגו קדימה בגלל משקל התיק.',
+          'תיק רפוי שמכה בגב.'
+        ],
+        regression: 'סקוואט משקל גוף רגיל.',
+        progression: 'מכרעים בהליכה עם וסט/תיק משקל.'
+      }
+    ];
+
+    /* ========================================================================
+       2. PRESET MILITARY WORKOUT PROTOCOLS (7 COMPLETE WORKOUTS)
+       ======================================================================== */
+    const PRESET_WORKOUTS = [
+      {
+        id: 'blitz-morning',
+        title: '🌅 השכמה טקטית — 15 דקות בוקר',
+        duration: 15,
+        level: 'beginner',
+        levelLabel: 'כל הרמות',
+        equipment: 'none',
+        focus: 'full',
+        xp: 180,
+        description: 'פרוטוקול בוקר מהיר להזרמת דם, העלאת דופק ופתיחת מפרקים ללא ציוד. מושלם לפתיחת היום ב-15 דקות.',
+        steps: [
+          { exId: 'cardio-climbers', target: '40 שניות עבודה', timerSec: 40, restSec: 20, repsCount: 30 },
+          { exId: 'push-standard', target: '15 חזרות נקיות', timerSec: 45, restSec: 30, repsCount: 15 },
+          { exId: 'legs-squat', target: '20 חזרות בקצב אחיד', timerSec: 45, restSec: 30, repsCount: 20 },
+          { exId: 'core-plank', target: '45 שניות החזקה', timerSec: 45, restSec: 30, repsCount: 1 },
+          { exId: 'cardio-burpees', target: '10 ברפיז מלאים', timerSec: 45, restSec: 30, repsCount: 10 },
+          { exId: 'push-standard', target: '15 חזרות נקיות', timerSec: 45, restSec: 30, repsCount: 15 },
+          { exId: 'legs-lunges', target: '20 מכרעים (10 לכל רגל)', timerSec: 50, restSec: 30, repsCount: 20 },
+          { exId: 'core-hollow', target: '35 שניות החזקה', timerSec: 35, restSec: 20, repsCount: 1 }
+        ]
+      },
+      {
+        id: 'blitz-evening',
+        title: '🌙 פירוק מתחים וליבה — 15 דקות סוף יום',
+        duration: 15,
+        level: 'beginner',
+        levelLabel: 'מתחיל-מתקדם',
+        equipment: 'none',
+        focus: 'core',
+        xp: 180,
+        description: 'מיקרו-אימון ממוקד שרירי ליבה, יציבה וגב תחתון לביצוע בסוף יום עבודה או לימודים.',
+        steps: [
+          { exId: 'core-plank', target: '60 שניות פלאנק', timerSec: 60, restSec: 25, repsCount: 1 },
+          { exId: 'pull-superman', target: '15 חזרות עם עצירה למעלה', timerSec: 45, restSec: 25, repsCount: 15 },
+          { exId: 'core-russiantwist', target: '30 רוטציות (15 לכל צד)', timerSec: 45, restSec: 25, repsCount: 30 },
+          { exId: 'core-vups', target: '12 אולרים', timerSec: 40, restSec: 30, repsCount: 12 },
+          { exId: 'cardio-bearcrawl', target: '40 שניות הליכת דוב', timerSec: 40, restSec: 30, repsCount: 1 },
+          { exId: 'core-hollow', target: '40 שניות Hollow Hold', timerSec: 40, restSec: 20, repsCount: 1 }
+        ]
+      },
+      {
+        id: 'wod-daily',
+        title: '🎖️ משימת היום: סיבולת לוחם (Full Body)',
+        duration: 25,
+        level: 'intermediate',
+        levelLabel: 'מתקדם',
+        equipment: 'none',
+        focus: 'full',
+        xp: 300,
+        description: 'שילוב קלאסי של כוח מתפרץ, דחיפה, רגליים וליבה תחת עייפות מצטברת — ללא צורך בציוד.',
+        steps: [
+          { exId: 'cardio-burpees', target: '12 ברפיז צבאיים', timerSec: 50, restSec: 30, repsCount: 12 },
+          { exId: 'push-diamond', target: '12 שכיבות סמיכה יהלום', timerSec: 45, restSec: 35, repsCount: 12 },
+          { exId: 'legs-jumpsquat', target: '15 סקוואט קפיצה', timerSec: 40, restSec: 35, repsCount: 15 },
+          { exId: 'core-vups', target: '15 אולרים', timerSec: 45, restSec: 30, repsCount: 15 },
+          { exId: 'push-pike', target: '10 שכיבות סמיכה פייק', timerSec: 45, restSec: 35, repsCount: 10 },
+          { exId: 'legs-bulgarian', target: '12 חזרות לכל רגל', timerSec: 60, restSec: 40, repsCount: 24 },
+          { exId: 'cardio-climbers', target: '50 שניות ספרינט מטפסי הרים', timerSec: 50, restSec: 30, repsCount: 40 },
+          { exId: 'core-plank', target: '60 שניות פלאנק סיום', timerSec: 60, restSec: 15, repsCount: 1 }
+        ]
+      },
+      {
+        id: 'pyramid-upper',
+        title: '🔺 פירמידת פלג גוף עליון (מתח ומקבילים)',
+        duration: 35,
+        level: 'intermediate',
+        levelLabel: 'מתקדם',
+        equipment: 'bar',
+        focus: 'upper',
+        xp: 380,
+        description: 'אימון נפח קלאסי של יחידות השדה: סבבי מתח, מקבילים ושכיבות סמיכה לבניית כוח גב, חזה וכתפיים.',
+        steps: [
+          { exId: 'pull-pullups', target: '6 חזרות מתח מלא', timerSec: 40, restSec: 45, repsCount: 6 },
+          { exId: 'push-dips', target: '10 מקבילים', timerSec: 40, restSec: 45, repsCount: 10 },
+          { exId: 'push-standard', target: '20 שכיבות סמיכה', timerSec: 45, restSec: 45, repsCount: 20 },
+          { exId: 'pull-chinups', target: '8 מתח באחיזה תחתית', timerSec: 45, restSec: 50, repsCount: 8 },
+          { exId: 'push-dips', target: '12 מקבילים', timerSec: 45, restSec: 50, repsCount: 12 },
+          { exId: 'pull-australian', target: '15 מתח אוסטרלי', timerSec: 45, restSec: 45, repsCount: 15 },
+          { exId: 'push-diamond', target: '12 שכיבות סמיכה יהלום', timerSec: 45, restSec: 45, repsCount: 12 },
+          { exId: 'core-legraises', target: '10 הרמות רגליים בתלייה', timerSec: 45, restSec: 30, repsCount: 10 }
+        ]
+      },
+      {
+        id: 'pt-test-sim',
+        title: '📋 סימולציית בוחן כשירות צבאי (PT Test)',
+        duration: 30,
+        level: 'intermediate',
+        levelLabel: 'מבחן רמה',
+        equipment: 'bar',
+        focus: 'full',
+        xp: 400,
+        description: 'בחן את עצמך בתנאי אמת! רשום את התוצאות בסיום ביומן השיאים שלך.',
+        steps: [
+          { exId: 'push-standard', target: 'מקסימום חזרות ב-2 דקות!', timerSec: 120, restSec: 90, repsCount: 40 },
+          { exId: 'pull-pullups', target: 'מקסימום חזרות רצופות!', timerSec: 60, restSec: 90, repsCount: 10 },
+          { exId: 'core-plank', target: 'החזקת פלאנק (יעד: 2 דקות)', timerSec: 120, restSec: 90, repsCount: 1 },
+          { exId: 'legs-squat', target: 'מקסימום סקוואטים ב-2 דקות!', timerSec: 120, restSec: 60, repsCount: 50 },
+          { exId: 'cardio-burpees', target: '25 ברפיז על זמן', timerSec: 90, restSec: 30, repsCount: 25 }
+        ]
+      },
+      {
+        id: 'commando-elite',
+        title: '🔥 אתגר הקומנדו — עצימות עילית',
+        duration: 45,
+        level: 'elite',
+        levelLabel: 'עילית',
+        equipment: 'bar',
+        focus: 'full',
+        xp: 550,
+        description: 'אימון תובעני המשלב תרגילים מתפרצים, מתח קומנדו, שכיבות סמיכה קשת וליבה ברמה הגבוהה ביותר.',
+        steps: [
+          { exId: 'cardio-burpees', target: '20 ברפיז חזה לרצפה', timerSec: 75, restSec: 45, repsCount: 20 },
+          { exId: 'pull-commando', target: '10 מתח קומנדו (5 לכל צד)', timerSec: 50, restSec: 60, repsCount: 10 },
+          { exId: 'push-clap', target: '12 שכיבות סמיכה מחיאת כף', timerSec: 45, restSec: 50, repsCount: 12 },
+          { exId: 'legs-cossack', target: '16 סקוואט קוזאקי (8 לכל צד)', timerSec: 60, restSec: 45, repsCount: 16 },
+          { exId: 'push-archer', target: '12 שכיבות סמיכה קשת', timerSec: 50, restSec: 50, repsCount: 12 },
+          { exId: 'core-legraises', target: '12 הרמות רגליים למוט', timerSec: 50, restSec: 45, repsCount: 12 },
+          { exId: 'cardio-starjumps', target: '25 קפיצות כוכב', timerSec: 45, restSec: 45, repsCount: 25 },
+          { exId: 'core-hollow', target: '60 שניות Hollow Hold', timerSec: 60, restSec: 30, repsCount: 1 }
+        ]
+      },
+      {
+        id: 'legs-explosive',
+        title: '🦵 פלדה ברגליים וכוח מתפרץ',
+        duration: 30,
+        level: 'intermediate',
+        levelLabel: 'מתקדם',
+        equipment: 'none',
+        focus: 'legs',
+        xp: 320,
+        description: 'בניית עמידות למסעות, ריצות שטח וניתורים מתפרצים ללא משקולות.',
+        steps: [
+          { exId: 'legs-squat', target: '25 סקוואטים מלאים', timerSec: 50, restSec: 30, repsCount: 25 },
+          { exId: 'legs-lunges', target: '24 מכרעים מתחלפים', timerSec: 55, restSec: 35, repsCount: 24 },
+          { exId: 'legs-jumpsquat', target: '15 סקוואט קפיצה', timerSec: 40, restSec: 45, repsCount: 15 },
+          { exId: 'legs-bulgarian', target: '12 סקוואט בולגרי לכל רגל', timerSec: 65, restSec: 45, repsCount: 24 },
+          { exId: 'legs-calves', target: '20 הרמות עקבים לכל רגל', timerSec: 50, restSec: 30, repsCount: 40 },
+          { exId: 'cardio-bearcrawl', target: '45 שניות הליכת דוב', timerSec: 45, restSec: 30, repsCount: 1 }
+        ]
+      }
+    ];
+
+    /* ========================================================================
+       3. MILITARY RANK DEFINITIONS
+       ======================================================================== */
+    const MILITARY_RANKS = [
+      { minXp: 0,    icon: 'I',   title: 'טירון (Recruit)', nextXp: 500, nextTitle: 'לוחם (Operator)' },
+      { minXp: 500,  icon: 'II',  title: 'לוחם (Operator)', nextXp: 1500, nextTitle: 'לוחם חוד (Point Man)' },
+      { minXp: 1500, icon: 'III', title: 'לוחם חוד (Point Man)', nextXp: 3000, nextTitle: 'מפקד צוות (Team Leader)' },
+      { minXp: 3000, icon: '★',   title: 'מפקד צוות (Team Leader)', nextXp: 5500, nextTitle: 'מדריך קומנדו (Commando Instructor)' },
+      { minXp: 5500, icon: '⚔',  title: 'מדריך קומנדו (Commando Instructor)', nextXp: null, nextTitle: 'פסגת הכשירות' }
+    ];
+
+    /* ========================================================================
+       4. APPLICATION STATE & STORAGE MANAGEMENT
+       ======================================================================== */
+    const STORAGE_KEY = 'tactical_calisthenics_state_v1';
+
+    let appState = {
+      xp: 0,
+      workoutsCompleted: 0,
+      totalReps: 0,
+      totalMinutes: 0,
+      streak: 0,
+      lastWorkoutDate: null,
+      history: [],
+      prs: {
+        pushups: 0,
+        pullups: 0,
+        plank: 0,
+        squats: 0
+      },
+      soundEnabled: true
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          appState = {
+            ...appState,
+            ...parsed,
+            prs: { ...appState.prs, ...(parsed.prs || {}) }
+          };
+        }
+      } catch (e) {
+        console.warn('Could not load saved state:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.warn('Could not save state:', e);
+      }
+    }
+
+    /* ========================================================================
+       5. WEB AUDIO API TACTICAL BEEPER (ZERO EXTERNAL AUDIO FILES)
+       ======================================================================== */
+    let audioCtx = null;
+
+    function playTone(freq = 880, duration = 0.14, type = 'sine', volume = 0.25) {
+      if (!appState.soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+        gain.gain.setValueAtTime(volume, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (err) {
+        // Ignore audio errors on restricted devices
+      }
+    }
+
+    function playCountdownBeep() {
+      playTone(660, 0.12, 'triangle', 0.22);
+    }
+
+    function playGoBeep() {
+      playTone(1046.5, 0.28, 'sine', 0.3);
+    }
+
+    function playRestBeep() {
+      playTone(523.25, 0.2, 'sine', 0.22);
+      setTimeout(() => playTone(440, 0.25, 'sine', 0.22), 180);
+    }
+
+    function playVictoryFanfare() {
+      playTone(523.25, 0.15, 'triangle', 0.25);
+      setTimeout(() => playTone(659.25, 0.15, 'triangle', 0.25), 140);
+      setTimeout(() => playTone(783.99, 0.15, 'triangle', 0.25), 280);
+      setTimeout(() => playTone(1046.5, 0.4, 'triangle', 0.3), 420);
+    }
+
+    function toggleSound() {
+      appState.soundEnabled = !appState.soundEnabled;
+      saveState();
+      updateSoundButtonUI();
+      if (appState.soundEnabled) {
+        playTone(880, 0.12);
+        showToast('התראות שמע הופעלו');
+      } else {
+        showToast('התראות שמע הושתקו');
+      }
+    }
+
+    function updateSoundButtonUI() {
+      const btn = document.getElementById('soundToggleBtn');
+      const icon = document.getElementById('soundIcon');
+      const label = document.getElementById('soundLabel');
+      if (appState.soundEnabled) {
+        btn.classList.remove('muted');
+        icon.textContent = '🔊';
+        label.textContent = 'שמע פעיל';
+      } else {
+        btn.classList.add('muted');
+        icon.textContent = '🔇';
+        label.textContent = 'מושתק';
+      }
+    }
+
+    /* ========================================================================
+       6. NAVIGATION & TOAST HELPERS
+       ======================================================================== */
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      const targetPanel = document.getElementById('tab-' + tabId);
+      if (targetPanel) targetPanel.classList.add('active');
+
+      document.querySelectorAll('.nav-btn, .mobile-nav-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    let toastTimeout = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2600);
+    }
+
+    /* ========================================================================
+       7. DASHBOARD RENDERING
+       ======================================================================== */
+    function renderDashboard() {
+      // Rank Calculation
+      let currentRank = MILITARY_RANKS[0];
+      for (const r of MILITARY_RANKS) {
+        if (appState.xp >= r.minXp) currentRank = r;
+      }
+
+      document.getElementById('rankBadgeIcon').textContent = currentRank.icon;
+      document.getElementById('rankTitleDisplay').textContent = currentRank.title;
+      document.getElementById('xpCounterBadge').textContent = `${appState.xp} XP`;
+
+      if (currentRank.nextXp) {
+        const needed = currentRank.nextXp - appState.xp;
+        const span = currentRank.nextXp - currentRank.minXp;
+        const pct = Math.min(100, Math.max(6, Math.round(((appState.xp - currentRank.minXp) / span) * 100)));
+        document.getElementById('rankNextHint').textContent = `עוד ${needed} נק״נ (XP) לדרגת ${currentRank.nextTitle}`;
+        document.getElementById('rankProgressFill').style.width = `${pct}%`;
+      } else {
+        document.getElementById('rankNextHint').textContent = 'הגעת לדרגה הבכירה ביותר במערך!';
+        document.getElementById('rankProgressFill').style.width = '100%';
+      }
+
+      // Stats
+      document.getElementById('statWorkouts').textContent = appState.workoutsCompleted;
+      document.getElementById('statTotalReps').textContent = appState.totalReps.toLocaleString();
+      document.getElementById('statStreak').textContent = `${appState.streak} ימים`;
+      document.getElementById('statMinutes').textContent = `${appState.totalMinutes} דק׳`;
+
+      // Daily WOD Preview
+      const wod = PRESET_WORKOUTS.find(w => w.id === 'wod-daily') || PRESET_WORKOUTS[0];
+      document.getElementById('wodTitle').textContent = wod.title;
+      document.getElementById('wodDurationBadge').textContent = `${wod.duration} דקות • +${wod.xp} XP`;
+      document.getElementById('wodDescription').textContent = wod.description;
+
+      const previewContainer = document.getElementById('wodExercisesPreview');
+      previewContainer.innerHTML = wod.steps.map(step => {
+        const ex = EXERCISES_DB.find(e => e.id === step.exId);
+        return `<span class="badge badge-gray">${ex ? ex.name : step.exId} (${step.target})</span>`;
+      }).join('');
+    }
+
+    function startDailyWOD() {
+      launchPresetById('wod-daily');
+    }
+
+    /* ========================================================================
+       8. EXERCISE & VIDEO LIBRARY RENDERING + MODAL
+       ======================================================================== */
+    let activeCategory = 'all';
+
+    function setCategoryFilter(cat) {
+      activeCategory = cat;
+      document.querySelectorAll('#categoryPills .pill-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.cat === cat);
+      });
+      renderExercises();
+    }
+
+    function renderExercises() {
+      const query = (document.getElementById('exerciseSearchInput').value || '').trim().toLowerCase();
+      const filtered = EXERCISES_DB.filter(ex => {
+        const matchesCat = activeCategory === 'all' || ex.category === activeCategory;
+        const matchesQuery = !query ||
+          ex.name.toLowerCase().includes(query) ||
+          ex.eng.toLowerCase().includes(query) ||
+          ex.muscles.toLowerCase().includes(query);
+        return matchesCat && matchesQuery;
+      });
+
+      document.getElementById('exerciseCountBadge').textContent = `${filtered.length} תרגילים`;
+      const grid = document.getElementById('exercisesGrid');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="card" style="grid-column: 1 / -1; text-align:center; padding:2rem;">
+            <p style="font-weight:700; color:var(--text-secondary);">לא נמצאו תרגילים התואמים לחיפוש "${query}".</p>
+            <button class="btn btn-outline btn-sm" style="margin-top:0.75rem;" onclick="document.getElementById('exerciseSearchInput').value=''; setCategoryFilter('all');">נקה סינון</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(ex => `
+        <article class="exercise-card">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.45rem;">
+              <span class="badge badge-green">${ex.catLabel}</span>
+              <span class="badge badge-gray">${ex.diffLabel}</span>
+            </div>
+            <h3 class="ex-title">${ex.name}</h3>
+            <div class="ex-eng">${ex.eng}</div>
+            <p class="ex-muscles"><strong>שרירים:</strong> ${ex.muscles}</p>
+          </div>
+
+          <div>
+            <div class="video-badge-strip">
+              <span>🎬 כולל סרטון הדגמה + דגשים</span>
+            </div>
+            <button class="btn btn-primary btn-full btn-sm" onclick="openExerciseModal('${ex.id}')">
+              ▶ צפה בהדגמה ובדגשי ביצוע
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openExerciseModal(exId) {
+      const ex = EXERCISES_DB.find(e => e.id === exId);
+      if (!ex) return;
+
+      document.getElementById('modalExCat').textContent = ex.catLabel;
+      document.getElementById('modalExDiff').textContent = ex.diffLabel;
+      document.getElementById('modalExTitle').textContent = ex.name;
+      document.getElementById('modalExEng').textContent = ex.eng;
+      document.getElementById('modalExMuscles').textContent = ex.muscles;
+
+      // Embed YouTube Nocookie Video Player
+      const iframe = document.getElementById('modalVideoFrame');
+      iframe.src = `https://www.youtube-nocookie.com/embed/${ex.videoId}?rel=0&modestbranding=1`;
+
+      // Direct YouTube search fallback
+      const fallbackLink = document.getElementById('modalYoutubeFallback');
+      fallbackLink.href = `https://www.youtube.com/results?search_query=${encodeURIComponent(ex.ytQuery)}`;
+
+      document.getElementById('modalExCues').innerHTML = ex.cues.map(c => `<li>${c}</li>`).join('');
+      document.getElementById('modalExMistakes').innerHTML = ex.mistakes.map(m => `<li>${m}</li>`).join('');
+      document.getElementById('modalExReg').textContent = ex.regression;
+      document.getElementById('modalExProg').textContent = ex.progression;
+
+      document.getElementById('exerciseModal').classList.add('open');
+    }
+
+    function closeExerciseModal() {
+      document.getElementById('exerciseModal').classList.remove('open');
+      // Stop video playback immediately upon closing modal
+      document.getElementById('modalVideoFrame').src = '';
+    }
+
+    function closeModalOnBackdrop(event) {
+      if (event.target.id === 'exerciseModal') {
+        closeExerciseModal();
+      }
+    }
+
+    /* ========================================================================
+       9. PLAN BUILDER & PRESET WORKOUTS
+       ======================================================================== */
+    function renderPresets() {
+      const grid = document.getElementById('presetsGrid');
+      grid.innerHTML = PRESET_WORKOUTS.map(w => `
+        <div class="card" style="margin-bottom:0; display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.5rem;">
+              <span class="badge badge-amber">${w.duration} דקות</span>
+              <span class="badge badge-navy">${w.levelLabel} • +${w.xp} XP</span>
+            </div>
+            <h3 class="card-title" style="margin-bottom:0.4rem;">${w.title}</h3>
+            <p style="font-size:0.86rem; color:var(--text-secondary); margin-bottom:0.85rem;">${w.description}</p>
+          </div>
+          <button class="btn btn-primary btn-full btn-sm" onclick="launchPresetById('${w.id}')">
+            ▶ הפעל תוכנית אימון (${w.steps.length} תחנות)
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function generateCustomWorkout() {
+      const duration = parseInt(document.getElementById('buildDuration').value, 10);
+      const level = document.getElementById('buildLevel').value;
+      const equipment = document.getElementById('buildEquipment').value;
+      const focus = document.getElementById('buildFocus').value;
+
+      // Filter pool by equipment & focus
+      let pool = EXERCISES_DB.filter(ex => {
+        const eqOk = equipment === 'weighted' ? true : (equipment === 'bar' ? ex.equipment !== 'weighted' : ex.equipment === 'none');
+        if (!eqOk) return false;
+        if (focus === 'upper') return ex.category === 'push' || ex.category === 'pull';
+        if (focus === 'core') return ex.category === 'core' || ex.id === 'cardio-bearcrawl';
+        if (focus === 'legs') return ex.category === 'legs' || ex.category === 'cardio';
+        return true; // full body
+      });
+
+      if (pool.length < 4) {
+        pool = EXERCISES_DB.filter(ex => ex.equipment === 'none');
+      }
+
+      // Shuffle pool
+      const shuffled = [...pool].sort(() => Math.random() - 0.5);
+      const stepCount = duration === 15 ? 6 : (duration === 30 ? 8 : 10);
+      const repMultiplier = level === 'beginner' ? 0.8 : (level === 'elite' ? 1.4 : 1.0);
+      const restSec = level === 'elite' ? 30 : (level === 'intermediate' ? 40 : 45);
+
+      const steps = [];
+      for (let i = 0; i < stepCount; i++) {
+        const ex = shuffled[i % shuffled.length];
+        const isHold = ex.id.includes('plank') || ex.id.includes('hollow') || ex.id.includes('climbers') || ex.id.includes('bearcrawl');
+        if (isHold) {
+          const sec = Math.round(40 * repMultiplier);
+          steps.push({
+            exId: ex.id,
+            target: `${sec} שניות עבודה`,
+            timerSec: sec,
+            restSec: restSec,
+            repsCount: 15
+          });
+        } else {
+          const baseReps = ex.category === 'pull' ? 8 : 15;
+          const reps = Math.max(5, Math.round(baseReps * repMultiplier));
+          steps.push({
+            exId: ex.id,
+            target: `${reps} חזרות נקיות`,
+            timerSec: 45,
+            restSec: restSec,
+            repsCount: reps
+          });
+        }
+      }
+
+      const focusNames = {
+        full: 'גוף מלא וסיבולת',
+        upper: 'פלג גוף עליון',
+        core: 'ליבה ובטן',
+        legs: 'רגליים וכוח מתפרץ'
+      };
+
+      const customPlan = {
+        id: 'custom-' + Date.now(),
+        title: `אימון מותאם: ${focusNames[focus]} (${duration} דק׳)`,
+        duration: duration,
+        level: level,
+        xp: duration * 11,
+        steps: steps
+      };
+
+      loadWorkoutIntoPlayer(customPlan);
+      switchTab('workout');
+      showToast('התוכנית נבנתה בהצלחה! בהצלחה באימון');
+    }
+
+    function launchPresetById(presetId) {
+      const plan = PRESET_WORKOUTS.find(w => w.id === presetId);
+      if (!plan) return;
+      loadWorkoutIntoPlayer(plan);
+      switchTab('workout');
+      showToast(`נטען: ${plan.title}`);
+    }
+
+    /* ========================================================================
+       10. ACTIVE WORKOUT PLAYER & TACTICAL TIMER ENGINE
+       ======================================================================== */
+    let activeWorkout = PRESET_WORKOUTS[0];
+    let currentStepIndex = 0;
+    let sessionAccumulatedReps = 0;
+
+    // Timer State
+    let timerInterval = null;
+    let timerSecondsLeft = 45;
+    let timerRunning = false;
+    let timerMode = 'work'; // 'work' | 'rest'
+
+    function stopTimerInterval() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      timerRunning = false;
+      const btn = document.getElementById('timerStartPauseBtn');
+      if (btn) btn.textContent = '▶ הפעל טיימר';
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      document.getElementById('timerDisplay').textContent = formatTime(timerSecondsLeft);
+      const card = document.getElementById('timerCard');
+      const label = document.getElementById('timerPhaseLabel');
+
+      card.classList.remove('state-work', 'state-rest');
+      if (timerMode === 'rest') {
+        card.classList.add('state-rest');
+        label.textContent = '⏸ זמן מנוחה והסדרת נשימה';
+        label.style.color = 'var(--accent-amber)';
+      } else {
+        card.classList.add('state-work');
+        label.textContent = '🔥 זמן ביצוע — משמעת ברזל';
+        label.style.color = 'var(--accent-green)';
+      }
+    }
+
+    function toggleTimer() {
+      if (timerRunning) {
+        stopTimerInterval();
+        return;
+      }
+
+      timerRunning = true;
+      document.getElementById('timerStartPauseBtn').textContent = '⏸ השהה טיימר';
+      playGoBeep();
+
+      timerInterval = setInterval(() => {
+        if (timerSecondsLeft > 1) {
+          timerSecondsLeft--;
+          updateTimerUI();
+          if (timerSecondsLeft <= 3) {
+            playCountdownBeep();
+          }
+        } else {
+          timerSecondsLeft = 0;
+          updateTimerUI();
+          stopTimerInterval();
+          if (timerMode === 'work') {
+            playRestBeep();
+            showToast('הזמן הסתיים! עבור למנוחה או לסט הבא');
+          } else {
+            playGoBeep();
+            timerMode = 'work';
+            const step = activeWorkout.steps[currentStepIndex];
+            timerSecondsLeft = step ? step.timerSec : 45;
+            updateTimerUI();
+            showToast('המנוחה הסתיימה — חוזרים לעבודה!');
+          }
+        }
+      }, 1000);
+    }
+
+    function resetTimer(seconds) {
+      stopTimerInterval();
+      timerMode = 'work';
+      timerSecondsLeft = seconds;
+      updateTimerUI();
+    }
+
+    function startRestTimer(seconds) {
+      stopTimerInterval();
+      timerMode = 'rest';
+      timerSecondsLeft = seconds;
+      updateTimerUI();
+      toggleTimer();
+    }
+
+    function loadWorkoutIntoPlayer(plan) {
+      stopTimerInterval();
+      activeWorkout = plan;
+      currentStepIndex = 0;
+      sessionAccumulatedReps = 0;
+      renderActiveWorkoutStep();
+    }
+
+    function renderActiveWorkoutStep() {
+      const totalSteps = activeWorkout.steps.length;
+      const step = activeWorkout.steps[currentStepIndex];
+      const ex = EXERCISES_DB.find(e => e.id === step.exId) || EXERCISES_DB[0];
+
+      document.getElementById('activeWorkoutName').textContent = activeWorkout.title;
+      document.getElementById('activeWorkoutMeta').textContent = `משך משוער: ${activeWorkout.duration} דק׳ • תגמול: +${activeWorkout.xp} XP`;
+      document.getElementById('activeStepBadge').textContent = `תחנה ${currentStepIndex + 1} מתוך ${totalSteps}`;
+
+      document.getElementById('activeExCategory').textContent = ex.catLabel;
+      document.getElementById('activeExTitle').textContent = ex.name;
+      document.getElementById('activeExEng').textContent = ex.eng;
+      document.getElementById('activeExTarget').textContent = step.target;
+      document.getElementById('activeExRest').textContent = `${step.restSec} שניות`;
+      document.getElementById('activeExCue').textContent = ex.cues[0] || '';
+
+      // Next Exercise Preview
+      if (currentStepIndex + 1 < totalSteps) {
+        const nextStep = activeWorkout.steps[currentStepIndex + 1];
+        const nextEx = EXERCISES_DB.find(e => e.id === nextStep.exId);
+        document.getElementById('activeNextExName').textContent = nextEx ? `${nextEx.name} (${nextStep.target})` : nextStep.target;
+        document.getElementById('completeStepBtn').textContent = '✔ השלמתי סט — הבא';
+      } else {
+        document.getElementById('activeNextExName').textContent = 'סיום האימון וקבלת נק״נ (XP)!';
+        document.getElementById('completeStepBtn').textContent = '🏆 סיים אימון ותעד ביומן';
+      }
+
+      // Reset timer for this step
+      resetTimer(step.timerSec || 45);
+    }
+
+    function openActiveExerciseVideo() {
+      const step = activeWorkout.steps[currentStepIndex];
+      if (step) {
+        openExerciseModal(step.exId);
+      }
+    }
+
+    function prevWorkoutStep() {
+      if (currentStepIndex > 0) {
+        currentStepIndex--;
+        renderActiveWorkoutStep();
+      } else {
+        showToast('אתה בתחנה הראשונה של האימון');
+      }
+    }
+
+    function completeWorkoutStep() {
+      const step = activeWorkout.steps[currentStepIndex];
+      sessionAccumulatedReps += (step.repsCount || 10);
+
+      if (currentStepIndex + 1 < activeWorkout.steps.length) {
+        currentStepIndex++;
+        renderActiveWorkoutStep();
+        startRestTimer(step.restSec || 30);
+        showToast('כל הכבוד! טיימר מנוחה הופעל');
+      } else {
+        finishFullWorkout();
+      }
+    }
+
+    function finishFullWorkout() {
+      stopTimerInterval();
+      playVictoryFanfare();
+
+      // Update Streak
+      const todayStr = new Date().toISOString().split('T')[0];
+      if (appState.lastWorkoutDate !== todayStr) {
+        const yesterday = new Date(Date.now() - 86400000).toISOString().split('T')[0];
+        if (appState.lastWorkoutDate === yesterday) {
+          appState.streak += 1;
+        } else {
+          appState.streak = 1;
+        }
+        appState.lastWorkoutDate = todayStr;
+      }
+
+      const earnedXp = activeWorkout.xp || 250;
+      appState.xp += earnedXp;
+      appState.workoutsCompleted += 1;
+      appState.totalReps += sessionAccumulatedReps;
+      appState.totalMinutes += (activeWorkout.duration || 20);
+
+      appState.history.unshift({
+        date: new Date().toLocaleDateString('he-IL', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
+        title: activeWorkout.title,
+        duration: activeWorkout.duration || 20,
+        reps: sessionAccumulatedReps,
+        xp: earnedXp
+      });
+
+      saveState();
+      renderDashboard();
+      renderLogbook();
+      switchTab('dashboard');
+      showToast(`🏆 משימה הושלמה! צברת +${earnedXp} XP`);
+    }
+
+    /* ========================================================================
+       11. LOGBOOK, PERSONAL RECORDS & JSON BACKUP
+       ======================================================================== */
+    function renderLogbook() {
+      document.getElementById('prPushups').value = appState.prs.pushups || 0;
+      document.getElementById('prPullups').value = appState.prs.pullups || 0;
+      document.getElementById('prPlank').value = appState.prs.plank || 0;
+      document.getElementById('prSquats').value = appState.prs.squats || 0;
+
+      document.getElementById('logCountBadge').textContent = `${appState.history.length} אימונים`;
+      const list = document.getElementById('workoutHistoryList');
+
+      if (appState.history.length === 0) {
+        list.innerHTML = `
+          <p style="color:var(--text-muted); font-size:0.9rem; padding:1rem 0; text-align:center;">
+            טרם תועדו אימונים. השלם את האימון הראשון שלך כדי להופיע ביומן המבצעי!
+          </p>
+        `;
+        return;
+      }
+
+      list.innerHTML = appState.history.map(item => `
+        <div class="log-entry">
+          <div>
+            <div style="font-weight:800; font-size:0.95rem; color:var(--text-primary);">${item.title}</div>
+            <div style="font-size:0.78rem; color:var(--text-muted);">${item.date} • ${item.duration} דקות • כ-${item.reps} חזרות</div>
+          </div>
+          <span class="badge badge-green">+${item.xp} XP</span>
+        </div>
+      `).join('');
+    }
+
+    function savePersonalRecords() {
+      appState.prs.pushups = Math.max(0, parseInt(document.getElementById('prPushups').value, 10) || 0);
+      appState.prs.pullups = Math.max(0, parseInt(document.getElementById('prPullups').value, 10) || 0);
+      appState.prs.plank = Math.max(0, parseInt(document.getElementById('prPlank').value, 10) || 0);
+      appState.prs.squats = Math.max(0, parseInt(document.getElementById('prSquats').value, 10) || 0);
+      saveState();
+      playTone(880, 0.14);
+      showToast('שיאי הכושר האישיים נשמרו בהצלחה!');
+    }
+
+    function exportBackupJSON() {
+      try {
+        const dataStr = JSON.stringify(appState, null, 2);
+        const blob = new Blob([dataStr], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `tactical-calisthenics-backup-${new Date().toISOString().split('T')[0]}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('קובץ הגיבוי הורד בהצלחה');
+      } catch (e) {
+        showToast('שגיאה בייצוא קובץ הגיבוי');
+      }
+    }
+
+    function importBackupJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (typeof imported.xp === 'number' && Array.isArray(imported.history)) {
+            appState = {
+              ...appState,
+              ...imported,
+              prs: { ...appState.prs, ...(imported.prs || {}) }
+            };
+            saveState();
+            renderDashboard();
+            renderLogbook();
+            updateSoundButtonUI();
+            showToast('הנתונים שוחזרו בהצלחה מקובץ הגיבוי!');
+          } else {
+            showToast('פורמט קובץ הגיבוי אינו תקין');
+          }
+        } catch (err) {
+          showToast('שגיאה בקריאת קובץ הגיבוי');
+        }
+        event.target.value = '';
+      };
+      reader.readAsText(file);
+    }
+
+    /* ========================================================================
+       12. INITIALIZATION ON WINDOW LOAD
+       ======================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      updateSoundButtonUI();
+      renderDashboard();
+      renderExercises();
+      renderPresets();
+      loadWorkoutIntoPlayer(PRESET_WORKOUTS[0]);
+      renderLogbook();
+    });
+  </script>
+</body>
+</html>
